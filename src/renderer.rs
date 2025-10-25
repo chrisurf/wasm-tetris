@@ -1,4 +1,5 @@
 use wasm_bindgen::prelude::*;
+use wasm_bindgen::JsValue;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement};
 use crate::tetromino::{Tetromino, TetrominoType, BOARD_WIDTH, BOARD_HEIGHT};
 use crate::game::GameState;
@@ -31,7 +32,7 @@ impl Renderer {
         state: GameState,
     ) {
         // Clear canvas
-        self.context.set_fill_style(&JsValue::from_str("#000000"));
+        self.context.set_fill_style(&wasm_bindgen::JsValue::from_str("#000000"));
         self.context.fill_rect(
             0.0,
             0.0,
@@ -40,7 +41,7 @@ impl Renderer {
         );
 
         // Draw board background
-        self.context.set_fill_style(&JsValue::from_str("#1a1a1a"));
+        self.context.set_fill_style(&wasm_bindgen::JsValue::from_str("#1a1a1a"));
         self.context.fill_rect(
             BOARD_OFFSET_X,
             BOARD_OFFSET_Y,
@@ -49,7 +50,7 @@ impl Renderer {
         );
 
         // Draw grid
-        self.context.set_stroke_style(&JsValue::from_str("#333333"));
+        self.context.set_stroke_style(&wasm_bindgen::JsValue::from_str("#333333"));
         self.context.set_line_width(1.0);
         for x in 0..=BOARD_WIDTH {
             self.context.begin_path();
@@ -121,7 +122,7 @@ impl Renderer {
 
     fn draw_cell(&self, x: i32, y: i32, color: &str, alpha: f64) {
         self.context.set_global_alpha(alpha);
-        self.context.set_fill_style(&JsValue::from_str(color));
+        self.context.set_fill_style(&wasm_bindgen::JsValue::from_str(color));
         self.context.fill_rect(
             BOARD_OFFSET_X + x as f64 * CELL_SIZE + 1.0,
             BOARD_OFFSET_Y + y as f64 * CELL_SIZE + 1.0,
@@ -144,7 +145,7 @@ impl Renderer {
         let ui_x = BOARD_OFFSET_X + BOARD_WIDTH as f64 * CELL_SIZE + 20.0;
         let mut ui_y = BOARD_OFFSET_Y;
 
-        self.context.set_fill_style(&JsValue::from_str("#ffffff"));
+        self.context.set_fill_style(&wasm_bindgen::JsValue::from_str("#ffffff"));
         self.context.set_font("16px 'Courier New', monospace");
 
         // Score
@@ -202,7 +203,7 @@ impl Renderer {
         for (dy, row) in piece.shape().iter().enumerate() {
             for (dx, &cell) in row.iter().enumerate() {
                 if cell {
-                    self.context.set_fill_style(&JsValue::from_str(piece.piece_type.color()));
+                    self.context.set_fill_style(&wasm_bindgen::JsValue::from_str(piece.piece_type.color()));
                     self.context.fill_rect(
                         x + dx as f64 * preview_size,
                         y + dy as f64 * preview_size,
@@ -219,7 +220,7 @@ impl Renderer {
         let center_y = self.canvas.height() as f64 / 2.0;
 
         // Semi-transparent background
-        self.context.set_fill_style(&JsValue::from_str("rgba(0, 0, 0, 0.8)"));
+        self.context.set_fill_style(&wasm_bindgen::JsValue::from_str("rgba(0, 0, 0, 0.8)"));
         self.context.fill_rect(
             BOARD_OFFSET_X,
             center_y - 60.0,
@@ -228,7 +229,7 @@ impl Renderer {
         );
 
         // Title
-        self.context.set_fill_style(&JsValue::from_str("#ffffff"));
+        self.context.set_fill_style(&wasm_bindgen::JsValue::from_str("#ffffff"));
         self.context.set_font("bold 32px 'Courier New', monospace");
         self.context.set_text_align("center");
         self.context.fill_text(title, center_x, center_y - 10.0).unwrap();

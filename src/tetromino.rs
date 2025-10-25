@@ -160,7 +160,7 @@ pub struct Tetromino {
     pub piece_type: TetrominoType,
     pub x: i32,
     pub y: i32,
-    rotation: usize,
+    pub rotation: usize,
 }
 
 impl Tetromino {

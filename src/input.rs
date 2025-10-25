@@ -23,10 +23,13 @@ impl InputHandler {
             let pressed_keys_clone2 = pressed_keys_clone.clone();
 
             // Keydown event
-            let keydown_closure = Closure::wrap(Box::new(move |event: KeyboardEvent| {
-                event.prevent_default();
-                let code = event.code();
-                pressed_keys_clone.borrow_mut().insert(code);
+            let keydown_closure = Closure::wrap(Box::new({
+                let pressed_keys = pressed_keys_clone.clone();
+                move |event: KeyboardEvent| {
+                    event.prevent_default();
+                    let code = event.code();
+                    pressed_keys.borrow_mut().insert(code);
+                }
             }) as Box<dyn FnMut(_)>);
 
             window.add_event_listener_with_callback(
@@ -48,7 +51,6 @@ impl InputHandler {
             keyup_closure.forget();
 
             // Store the pressed_keys reference
-            // Note: This is a simplified version. In production, you'd want better state management
             GLOBAL_PRESSED_KEYS.with(|keys| {
                 *keys.borrow_mut() = Some(pressed_keys_clone);
             });

@@ -1,7 +1,6 @@
 use wasm_bindgen::prelude::*;
-use web_sys::{window, AudioContext, OscillatorType, OscillatorNode, GainNode};
+use web_sys::{window, AudioContext, OscillatorType};
 use std::rc::Rc;
-use std::cell::RefCell;
 
 pub struct AudioEngine {
     context: Option<Rc<AudioContext>>,
@@ -10,7 +9,7 @@ pub struct AudioEngine {
 
 impl AudioEngine {
     pub fn new() -> Result<Self, JsValue> {
-        let context = if let Some(window) = window() {
+        let context = if let Some(_window) = window() {
             AudioContext::new().ok().map(Rc::new)
         } else {
             None

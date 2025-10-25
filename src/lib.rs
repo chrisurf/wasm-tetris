@@ -1,5 +1,5 @@
 use wasm_bindgen::prelude::*;
-use web_sys::{window, Document, HtmlCanvasElement, CanvasRenderingContext2d};
+use web_sys::{window, HtmlCanvasElement, CanvasRenderingContext2d};
 
 mod game;
 mod tetromino;
@@ -13,7 +13,6 @@ use game::Game;
 #[wasm_bindgen(start)]
 pub fn main() -> Result<(), JsValue> {
     // Set panic hook for better error messages in the browser console
-    #[cfg(feature = "console_error_panic_hook")]
     console_error_panic_hook::set_once();
 
     web_sys::console::log_1(&"WASM module loaded successfully".into());

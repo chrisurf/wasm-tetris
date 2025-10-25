@@ -119,23 +119,24 @@ impl Game {
     }
 
     fn rotate_piece(&mut self, clockwise: bool) {
-        if let Some(ref mut piece) = self.current_piece {
-            piece.rotate(clockwise);
+        if let Some(ref piece) = self.current_piece {
+            let mut test_piece = piece.clone();
+            test_piece.rotate(clockwise);
 
             // Wall kick attempts
             let kicks = [(0, 0), (-1, 0), (1, 0), (0, -1), (-1, -1), (1, -1)];
             
             for (dx, dy) in kicks.iter() {
-                if !self.check_collision(piece, piece.x + dx, piece.y + dy) {
-                    piece.x += dx;
-                    piece.y += dy;
+                if !self.check_collision(&test_piece, test_piece.x + dx, test_piece.y + dy) {
+                    if let Some(ref mut actual_piece) = self.current_piece {
+                        actual_piece.rotation = test_piece.rotation;
+                        actual_piece.x = test_piece.x + dx;
+                        actual_piece.y = test_piece.y + dy;
+                    }
                     self.audio_engine.play_rotate();
                     return;
                 }
             }
-
-            // Rotation failed, revert
-            piece.rotate(!clockwise);
         }
     }
 
