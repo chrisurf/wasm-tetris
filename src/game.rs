@@ -10,6 +10,8 @@ use crate::renderer::Renderer;
 use crate::audio::AudioEngine;
 
 const INITIAL_DROP_INTERVAL: f64 = 1000.0; // milliseconds
+const DAS_DELAY: f64 = 200.0; // Initial delay before auto-repeat (milliseconds)
+const DAS_REPEAT: f64 = 50.0; // Auto-repeat interval (milliseconds)
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum GameState {
@@ -31,6 +33,13 @@ pub struct Game {
     state: GameState,
     drop_timer: f64,
     drop_interval: f64,
+    // DAS (Delayed Auto Shift) timing
+    left_das_timer: f64,
+    right_das_timer: f64,
+    down_das_timer: f64,
+    left_das_active: bool,
+    right_das_active: bool,
+    down_das_active: bool,
     renderer: Renderer,
     input_handler: InputHandler,
     audio_engine: AudioEngine,
@@ -57,6 +66,13 @@ impl Game {
             state: GameState::Playing,
             drop_timer: 0.0,
             drop_interval: INITIAL_DROP_INTERVAL,
+            // Initialize DAS timers
+            left_das_timer: 0.0,
+            right_das_timer: 0.0,
+            down_das_timer: 0.0,
+            left_das_active: false,
+            right_das_active: false,
+            down_das_active: false,
             renderer,
             input_handler,
             audio_engine,
@@ -239,22 +255,89 @@ impl Game {
             return;
         }
 
-        // Handle input
+        // Handle input with DAS (Delayed Auto Shift)
+        
+        // Left movement
         if self.input_handler.is_key_pressed("ArrowLeft") {
-            if self.move_piece(-1, 0) {
-                self.audio_engine.play_move();
+            if !self.left_das_active {
+                // First press - immediate movement
+                if self.move_piece(-1, 0) {
+                    self.audio_engine.play_move();
+                }
+                self.left_das_active = true;
+                self.left_das_timer = 0.0;
+            } else {
+                // Key is held - check DAS timing
+                self.left_das_timer += delta_time;
+                if self.left_das_timer >= DAS_DELAY {
+                    // Initial delay passed, now auto-repeat
+                    while self.left_das_timer >= DAS_REPEAT {
+                        if self.move_piece(-1, 0) {
+                            self.audio_engine.play_move();
+                        }
+                        self.left_das_timer -= DAS_REPEAT;
+                    }
+                }
             }
+        } else {
+            self.left_das_active = false;
+            self.left_das_timer = 0.0;
         }
+
+        // Right movement
         if self.input_handler.is_key_pressed("ArrowRight") {
-            if self.move_piece(1, 0) {
-                self.audio_engine.play_move();
+            if !self.right_das_active {
+                // First press - immediate movement
+                if self.move_piece(1, 0) {
+                    self.audio_engine.play_move();
+                }
+                self.right_das_active = true;
+                self.right_das_timer = 0.0;
+            } else {
+                // Key is held - check DAS timing
+                self.right_das_timer += delta_time;
+                if self.right_das_timer >= DAS_DELAY {
+                    // Initial delay passed, now auto-repeat
+                    while self.right_das_timer >= DAS_REPEAT {
+                        if self.move_piece(1, 0) {
+                            self.audio_engine.play_move();
+                        }
+                        self.right_das_timer -= DAS_REPEAT;
+                    }
+                }
             }
+        } else {
+            self.right_das_active = false;
+            self.right_das_timer = 0.0;
         }
+
+        // Down movement (soft drop)
         if self.input_handler.is_key_pressed("ArrowDown") {
-            if self.move_piece(0, 1) {
-                self.score += 1;
-                self.drop_timer = 0.0;
+            if !self.down_das_active {
+                // First press - immediate movement
+                if self.move_piece(0, 1) {
+                    self.score += 1;
+                    self.drop_timer = 0.0;
+                }
+                self.down_das_active = true;
+                self.down_das_timer = 0.0;
+            } else {
+                // Key is held - check DAS timing
+                self.down_das_timer += delta_time;
+                if self.down_das_timer >= DAS_DELAY / 2.0 {
+                    // Faster repeat for down movement
+                    while self.down_das_timer >= DAS_REPEAT / 2.0 {
+                        if self.move_piece(0, 1) {
+                            self.score += 1;
+                            self.drop_timer = 0.0;
+                        }
+                        self.down_das_timer -= DAS_REPEAT / 2.0;
+                    }
+                }
             }
+        } else {
+            self.down_das_active = false;
+            self.down_das_timer = 0.0;
         }
         if self.input_handler.is_key_just_pressed("ArrowUp") || self.input_handler.is_key_just_pressed("KeyX") {
             self.rotate_piece(true);
@@ -294,6 +377,13 @@ impl Game {
         self.lines_cleared = 0;
         self.drop_interval = INITIAL_DROP_INTERVAL;
         self.drop_timer = 0.0;
+        // Reset DAS timers
+        self.left_das_timer = 0.0;
+        self.right_das_timer = 0.0;
+        self.down_das_timer = 0.0;
+        self.left_das_active = false;
+        self.right_das_active = false;
+        self.down_das_active = false;
         self.held_piece = None;
         self.can_hold = true;
         self.next_piece = Tetromino::random();
