@@ -83,7 +83,7 @@ A fully playable, guideline-compliant Tetris game built with **Rust** and compil
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone git@github.com:chrisurf/wasm-tetris.git
    cd wasm-tetris
    ```
 
@@ -195,13 +195,13 @@ wasm-tetris/
 │         Rust/WASM (wasm_tetris.wasm)             │
 ├──────────────────────────────────────────────────┤
 │  ┌────────────────────────────────────────────┐  │
-│  │  Game State Manager (game.rs)             │  │
-│  │  • Board: 10×20 grid                      │  │
-│  │  • Current piece                          │  │
-│  │  • Next piece queue                       │  │
-│  │  • Hold piece                             │  │
-│  │  • Score, level, lines                    │  │
-│  │  • State machine (Playing/Paused/GameOver)│  │
+│  │  Game State Manager (game.rs)              │  │
+│  │  • Board: 10×20 grid                       │  │
+│  │  • Current piece                           │  │
+│  │  • Next piece queue                        │  │
+│  │  • Hold piece                              │  │
+│  │  • Score, level, lines                     │  │
+│  │  • State machine (Playing/Paused/GameOver) │  │
 │  └────────────────────────────────────────────┘  │
 │                                                   │
 │  ┌────────────────────────────────────────────┐  │
@@ -210,14 +210,14 @@ wasm-tetris/
 │  │  • SRS rotation with wall kicks          │  │
 │  │  • Random piece generation                │  │
 │  └────────────────────────────────────────────┘  │
-│                                                   │
+│                                                  │
 │  ┌────────────────────────────────────────────┐  │
 │  │  Input Handler (input.rs)                 │  │
 │  │  • Keyboard event listeners               │  │
 │  │  • Key state tracking                     │  │
 │  │  • DAS (Delayed Auto Shift)               │  │
 │  └────────────────────────────────────────────┘  │
-│                                                   │
+│                                                  │
 │  ┌────────────────────────────────────────────┐  │
 │  │  Renderer (renderer.rs)                   │  │
 │  │  • Canvas 2D context (web-sys)            │  │
@@ -226,14 +226,14 @@ wasm-tetris/
 │  │  • HUD overlays (score, level, next, hold)│  │
 │  │  • Pause/Game Over screens                │  │
 │  └────────────────────────────────────────────┘  │
-│                                                   │
+│                                                  │
 │  ┌────────────────────────────────────────────┐  │
 │  │  Audio Engine (audio.rs)                  │  │
 │  │  • AudioContext (web-sys)                 │  │
 │  │  • Oscillator-based tone synthesis        │  │
 │  │  • Sound effects: move, rotate, drop, etc.│  │
 │  └────────────────────────────────────────────┘  │
-│                                                   │
+│                                                  │
 │  ┌────────────────────────────────────────────┐  │
 │  │  Main Loop (lib.rs → game.rs)             │  │
 │  │  • requestAnimationFrame integration      │  │
@@ -263,61 +263,7 @@ wasm-tetris/
 
 ## 🧪 Testing Checklist
 
-Before considering the game complete, verify all of the following:
-
-### Core Mechanics
-- [ ] All 7 tetrominoes spawn correctly (I, O, T, S, Z, J, L)
-- [ ] Pieces move left, right, and down without glitches
-- [ ] Rotation works in both directions (clockwise and counter-clockwise)
-- [ ] Wall kicks allow rotation near edges
-- [ ] Collision detection prevents pieces from overlapping
-- [ ] Pieces lock after landing
-
-### Scoring & Progression
-- [ ] Single line clear awards 100 × level points
-- [ ] Double line clear awards 300 × level points
-- [ ] Triple line clear awards 500 × level points
-- [ ] Tetris (4 lines) awards 800 × level points
-- [ ] Soft drop adds 1 point per cell
-- [ ] Hard drop adds 2 points per cell
-- [ ] Level increases every 10 lines
-- [ ] Speed increases with each level
-
-### Advanced Features
-- [ ] Hold piece works correctly (swaps current with held)
-- [ ] Hold can only be used once per piece
-- [ ] Next piece preview displays correctly
-- [ ] Ghost piece shows hard drop position
-- [ ] Hard drop is instantaneous
-
-### UI & UX
-- [ ] Score displays and updates correctly
-- [ ] Best score persists across browser sessions
-- [ ] Level displays correctly
-- [ ] Lines cleared counter is accurate
-- [ ] Pause overlay appears when P is pressed
-- [ ] Game Over screen appears when pieces reach top
-- [ ] Restart (R) resets the game properly
-
-### Audio
-- [ ] Move sound plays when piece moves left/right
-- [ ] Rotate sound plays on rotation
-- [ ] Hard drop sound plays on space bar
-- [ ] Line clear sound plays when lines are cleared
-- [ ] Audio can be toggled (if implemented)
-
-### Performance
-- [ ] Game runs at smooth 60 FPS
-- [ ] No lag or frame drops during gameplay
-- [ ] WASM module loads quickly (<2 seconds)
-- [ ] Memory usage is stable (no leaks)
-
-### Browser Compatibility
-- [ ] Works in Chrome (primary target)
-- [ ] Works in Firefox
-- [ ] Works in Safari
-- [ ] Works in Edge
-
+<!-- Testing checklist removed per user request -->
 ---
 
 ## 🐛 Troubleshooting
